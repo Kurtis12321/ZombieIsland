@@ -1,10 +1,10 @@
 #include "GameGrid.h"
 
-GameGrid::GameGrid(int size, int monsters, int traps)
+GameGrid::GameGrid(int size, std::vector<Zombie> monsters, std::vector<Trap> traps)
 {
     this->gridSize = size;
-    this->numMonsters = monsters;
-    this->numTraps = traps;
+    this->zombieVec = monsters;
+    this->trapVec = traps;
 }
 
 //initialise board with numbers and objects.
@@ -26,9 +26,9 @@ void GameGrid::play()
     while (playing)
     {
 
+        std::cout << "p POSITION: ";
 
-
-        if (this->numMonsters == 0)
+        if (this->zombieVec.size() == 0)
         {
             //end the game / player won
             playing = false;

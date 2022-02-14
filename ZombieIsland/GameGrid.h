@@ -3,16 +3,18 @@
 
 #include "includes.h"
 
+#include "GridElement.h"
+
 class GameGrid
 {
 public:
-    GameGrid(int = 0, int = 0, int = 0);
+    GameGrid(int, std::vector<Zombie>, std::vector<Trap>);
     void init();
     void play();
 private:
     int gridSize;
-    int numMonsters;
-    int numTraps;
+    std::vector<Zombie> zombieVec;
+    std::vector<Trap> trapVec;
 
     std::vector<int> Grid;
 

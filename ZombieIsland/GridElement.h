@@ -14,8 +14,12 @@ class GridElement
 {
 public:
 	GridElement();
-	void setPosition();
+	~GridElement();
+	void setPosition(int, int);
+	Position getPosition();
+	std::string getName();
 private:
+	std::string name;
 	Position elemPos;
 };
 
@@ -24,12 +28,14 @@ class Zombie
 {
 	Zombie();
 	void moveZombie();
+	void killPlayer();
 };
 
 class Trap
 	: GridElement
 {
 	Trap();
+	void kill(GridElement);
 };
 
 #endif // !GRIDELEMENT_H

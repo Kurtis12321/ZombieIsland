@@ -1,10 +1,24 @@
 #include "Player.h"
 
-#include <Windows.h>
-
 Player::Player()
 {
     //generate random position maybe
+}
+
+void Player::Init(int size, std::vector<GridElement>* elems)
+{
+    int x = this->GetPosition().x;
+    int y = this->GetPosition().y;
+
+    do
+    {
+        x = Utilities::GetRandomNum(size);
+        y = Utilities::GetRandomNum(size);
+    } while (!Utilities::IsPositionEmpty(x, y, elems));
+
+    std::cout << "PlayerPos: " << x << ", " << y << std::endl;
+
+    this->SetPosition(x, y);
 }
 
 void Player::GetKeyInput()
@@ -12,33 +26,32 @@ void Player::GetKeyInput()
     Direction eDir;
 	bool bKeyPressed = false;
 
-	while (!bKeyPressed && (WM_KEYDOWN != (VK_NUMPAD2 || VK_NUMPAD4 || VK_NUMPAD6 || VK_NUMPAD8) ||
-                            WM_KEYDOWN != (VK_W || VK_A || VK_S || VK_D))
+	std::cout << "DEBUG: " << "GetKeyInput : keypressed: " << bKeyPressed << std::endl;
+
+	while (!bKeyPressed)
 	{
-		switch (WM_KEYDOWN)
+		if ((GetAsyncKeyState(KEY_W) & 0x01) || (GetAsyncKeyState(VK_NUMPAD8) & 0x01))
 		{
-		case VK_NUMPAD2 || VK_S: //DOWN
-            eDir = DOWN;
+			eDir = UP;
 			bKeyPressed = true;
-			break;
-
-		case VK_NUMPAD4 || VK_A: //LEFT
-            eDir = LEFT;
+		}
+		else if ((GetAsyncKeyState(KEY_A) & 0x01) || (GetAsyncKeyState(VK_NUMPAD4) & 0x01))
+		{
+			eDir = LEFT;
 			bKeyPressed = true;
-			break;
-
-		case VK_NUMPAD6 || VK_D: //RIGHT
-            eDir = RIGHT;
+		}
+		else if ((GetAsyncKeyState(KEY_S) & 0x01) || (GetAsyncKeyState(VK_NUMPAD2) & 0x01))
+		{
+			eDir = DOWN;
 			bKeyPressed = true;
-			break;
-
-		case VK_NUMPAD8 || VK_W: //UP
-            eDir = UP;
+		}
+		else if ((GetAsyncKeyState(KEY_D) & 0x01) || (GetAsyncKeyState(VK_NUMPAD6) & 0x01))
+		{
+			eDir = RIGHT;
 			bKeyPressed = true;
-			break;
 		}
 	}
 
     //move the player
-    this->Move(eDir, this->STEP_SIZE);
+    this->Move(eDir, this->stepSize);
 }

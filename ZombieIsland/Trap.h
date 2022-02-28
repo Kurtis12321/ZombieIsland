@@ -6,12 +6,13 @@
 #define ZOMBIEISLAND_TRAP_H
 
 #include "GridElement.h"
+#include "Utilities.h"
 
 class Trap
         : public GridElement
 {
 public:
-    void Init();
+    void Init(int size, std::vector<GridElement>* elems);
     void Kill();
 private:
 };

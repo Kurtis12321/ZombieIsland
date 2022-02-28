@@ -6,7 +6,8 @@
 
 GridElement::GridElement()
 {
-
+    this->elemPos.x = 0;
+    this->elemPos.y = 0;
 }
 
 GridElement::~GridElement()

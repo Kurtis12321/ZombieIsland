@@ -1,6 +1,15 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 
+//Player movement keys
+#define KEY_W       0x57
+#define KEY_A       0x41
+#define KEY_S       0x53
+#define KEY_D       0x44
+
+#include "includes.h"
+
+#include "Utilities.h"
 #include "GridElement.h"
 
 class Player :
@@ -8,12 +17,10 @@ class Player :
 {
 public:
     Player();
+    void Init(int size, std::vector<GridElement>* elems);
     void GetKeyInput();
-    void MovePlayer(Direction eDir);
 private:
-
+    int stepSize = 1; //number of squares the player moves
 };
-
-
 
 #endif // !PLAYER_H

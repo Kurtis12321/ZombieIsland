@@ -6,15 +6,16 @@
 #define ZOMBIE_H
 
 #include "GridElement.h"
+#include "Utilities.h"
 
 class Zombie
         : public MoveableCharacter
 {
 public:
-    void Init();
+    void Init(int size, std::vector<GridElement>* elems);
     void Kill();
 private:
-    const int STEP_SIZE = 1;
+    int stepSize = 1;
 };
 
 #endif //ZOMBIE_H

@@ -11,8 +11,9 @@ class GameGrid
 {
 public:
     GameGrid(int, std::vector<Zombie>, std::vector<Trap>);
-    void init();
-    void play();
+    void Init();
+    void Play();
+    void CheckSqaure(int x, int y);
 private:
     int gridSize;
     std::vector<Zombie> zombieVec;

@@ -1,68 +1,44 @@
 #include "Player.h"
 
 #include <Windows.h>
-Player::Player(std::string name)
-{
 
+Player::Player()
+{
+    //generate random position maybe
 }
 
-void Player::getKeyInput()
+void Player::GetKeyInput()
 {
-	DIRECTION dir;
+    Direction eDir;
 	bool bKeyPressed = false;
 
-	while (!bKeyPressed && (WM_KEYDOWN != VK_NUMPAD2 || WM_KEYDOWN != VK_NUMPAD4 || WM_KEYDOWN != VK_NUMPAD6 || WM_KEYDOWN != VK_NUMPAD8))
+	while (!bKeyPressed && (WM_KEYDOWN != (VK_NUMPAD2 || VK_NUMPAD4 || VK_NUMPAD6 || VK_NUMPAD8) ||
+                            WM_KEYDOWN != (VK_W || VK_A || VK_S || VK_D))
 	{
 		switch (WM_KEYDOWN)
 		{
-		case VK_NUMPAD2: //DOWN
-			dir = DOWN;
+		case VK_NUMPAD2 || VK_S: //DOWN
+            eDir = DOWN;
 			bKeyPressed = true;
 			break;
 
-		case VK_NUMPAD4: //LEFT
-			dir = LEFT;
+		case VK_NUMPAD4 || VK_A: //LEFT
+            eDir = LEFT;
 			bKeyPressed = true;
 			break;
 
-		case VK_NUMPAD6: //RIGHT
-			dir = RIGHT;
+		case VK_NUMPAD6 || VK_D: //RIGHT
+            eDir = RIGHT;
 			bKeyPressed = true;
 			break;
 
-		case VK_NUMPAD8: //UP
-			dir = UP;
+		case VK_NUMPAD8 || VK_W: //UP
+            eDir = UP;
 			bKeyPressed = true;
 			break;
 		}
 	}
 
-	movePlayer(dir);
-}
-
-void Player::movePlayer(DIRECTION dir)
-{
-	Position p = this->getPosition();
-	const int STEP_SIZE = 1;
-
-	switch (dir)
-	{
-	case DOWN:
-		p.y += STEP_SIZE;
-		break;
-
-	case LEFT:
-		p.x -= STEP_SIZE;
-		break;
-
-	case RIGHT:
-		p.x += STEP_SIZE;
-		break;
-
-	case UP:
-		p.y -= STEP_SIZE;
-		break;
-	}
-
-	this->setPosition(p.x, p.y);
+    //move the player
+    this->Move(eDir, this->STEP_SIZE);
 }

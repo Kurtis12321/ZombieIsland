@@ -3,23 +3,14 @@
 
 #include "GridElement.h"
 
-enum DIRECTION
-{
-    DOWN,
-    LEFT,
-    RIGHT,
-    UP
-};
-
 class Player :
-    public GridElement
+    public MoveableCharacter
 {
 public:
-    Player(std::string = "Player 1");
-    void getKeyInput();
-    void movePlayer(DIRECTION dir);
+    Player();
+    void GetKeyInput();
+    void MovePlayer(Direction eDir);
 private:
-    std::string name;
 
 };
 

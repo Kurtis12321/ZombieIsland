@@ -3,6 +3,8 @@
 
 #include "includes.h"
 
+#include "Trap.h"
+#include "Zombie.h"
 #include "GridElement.h"
 
 class GameGrid

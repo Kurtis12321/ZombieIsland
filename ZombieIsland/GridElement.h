@@ -3,11 +3,20 @@
 
 #include "includes.h"
 
-//Position struct - used to store x and y positon for grid elements
+//Position struct - used to store x and y position for grid elements
 struct Position
 {
 	int x, y;
 	Position(int inX = 0, int inY = 0) : x(inX), y(inY) {} //constructor
+};
+
+//Enum Direction - used to determine direction to move for moveable characters
+enum Direction
+{
+    DOWN,
+    LEFT,
+    RIGHT,
+    UP
 };
 
 class GridElement
@@ -15,27 +24,28 @@ class GridElement
 public:
 	GridElement();
 	~GridElement();
-	void setPosition(int, int);
-	Position getPosition();
-	std::string getName();
+	void SetPosition(int, int);
+	Position GetPosition();
 private:
-	std::string name;
 	Position elemPos;
 };
 
-class Zombie
-	: GridElement
+class Character
+        : public GridElement
 {
-	Zombie();
-	void moveZombie();
-	void killPlayer();
+public:
+    Character(std::string pName = "Player");
+    std::string GetName();
+private:
+    std::string charName;
 };
 
-class Trap
-	: GridElement
+class MoveableCharacter
+        : public Character
 {
-	Trap();
-	void kill(GridElement);
+public:
+    MoveableCharacter();
+    void Move(Direction eDir, int amount = 1);
 };
 
 #endif // !GRIDELEMENT_H

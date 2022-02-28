@@ -14,52 +14,59 @@ GridElement::~GridElement()
 	//remove from the grid
 }
 
-void GridElement::setPosition(int x, int y)
+void GridElement::SetPosition(int x, int y)
 {
 	this->elemPos.x = x;
 	this->elemPos.y = y;
 }
 
-Position GridElement::getPosition()
-{
-	return this->elemPos;
-}
-
-std::string GridElement::getName()
-{
-	return this->name;
+Position GridElement::GetPosition() {
+    return this->elemPos;
 }
 
 /*
-*		ZOMBIE CLASS
-*/
+ *      Character Class
+ */
 
-Zombie::Zombie()
+Character::Character(std::string pName)
 {
-
+    this->charName = pName;
 }
 
-void Zombie::moveZombie()
+std::string Character::GetName()
 {
-
+    return this->charName;
 }
 
-void Zombie::killPlayer()
-{
-
-}
 
 /*
-*		TRAP CLASS
-*/
+ *      MoveableCharacter Class
+ */
 
-Trap::Trap()
+MoveableCharacter::MoveableCharacter()
 {
 
 }
 
-void Trap::kill(GridElement elem)
+//Method to move a character in a direction by a given amount
+void MoveableCharacter::Move(Direction eDir, int amount)
 {
-	std::cout << elem.getName() << " was killed by a trap at " << this->getPosition().x << ", " << this->getPosition().y << std::endl;
-	elem.~GridElement();
+    Position pos = this->GetPosition();
+    switch (eDir)
+    {
+        case DOWN:
+            pos.y += amount;
+            break;
+        case LEFT:
+            pos.x -= amount;
+            break;
+        case RIGHT:
+            pos.x += amount;
+            break;
+        case UP:
+            pos.y -= amount;
+            break;
+    }
+    this->SetPosition(pos.x, pos.y);
 }
+

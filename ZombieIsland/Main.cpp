@@ -23,19 +23,25 @@ int main()
     std::vector<Zombie> zombieVec;
     std::vector<Trap> trapVec;
 
-    for (int i = 0; i < 10; i++)
+    //Initialise monsters and add them to zombieVec
+    for (int i = 0; i < NUM_OF_MONSTERS; i++)
     {
+        Zombie zombie;
+        zombie.Init();
+        zombieVec.push_back(zombie);
+    }
 
-        player.getKeyInput();
-
-        std::cout << "Position: " << player.getPosition().x << " | " << player.getPosition().y << std::endl;
+    //Initialise traps and add them to trapVec
+    for (int i = 0; i < NUM_OF_TRAPS; i++)
+    {
+        Trap trap;
+        trap.Init();
+        trapVec.push_back(trap);
     }
 
     GameGrid grid(gridSize, zombieVec, trapVec);
     grid.init();
     grid.play();
-
-
 
     return 0;
 }

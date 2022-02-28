@@ -5,13 +5,10 @@
 
 #include "console.h"
 #include "GridElement.h"
-//#include "Player.h"
-//#include "Zombie.h"
-//#include "Trap.h"
 
-class Player;
-class Zombie;
-class Trap;
+class Player; //used instead of including player.h to prevent inclusion loop
+class Zombie; // ^^
+class Trap;   // ^^
 
 class Utilities
 {
@@ -21,7 +18,7 @@ public:
 
 	static bool IsPositionEmpty(int x, int y, std::vector<GridElement>* elems);
 
-    static void DisplayGrid(std::vector<GridElement> &zVec);
+    static void DisplayGrid(int gridX, int gridY, std::vector<GridElement> &zVec);
     static void UpdateGrid();
     static void GetElemPositions(std::vector<GridElement> &elems, std::vector<std::string> &outVec);
     static void GetElemPositions(GridElement &elem, std::string &outStr);

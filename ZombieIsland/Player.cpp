@@ -21,7 +21,7 @@ void Player::Init(int size, std::vector<GridElement>* elems)
     this->SetPosition(x, y);
 }
 
-void Player::GetKeyInput()
+void Player::GetKeyInput(Direction &eDir, Position &pos)
 {
     Direction eDir;
 	bool bKeyPressed = false;
@@ -53,5 +53,5 @@ void Player::GetKeyInput()
 	}
 
     //move the player
-    this->Move(eDir, this->stepSize);
+    //this->Move(eDir, this->stepSize);
 }

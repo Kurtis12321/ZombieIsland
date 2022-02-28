@@ -1,8 +1,11 @@
 #include "GameGrid.h"
 
-GameGrid::GameGrid(int size, std::vector<Zombie> monsters, std::vector<Trap> traps)
+GameGrid::GameGrid(int sizeX, int sizeY, Player &p, std::vector<Zombie> &monsters, std::vector<Trap> &traps)
 {
-    this->gridSize = size;
+    this->gridSize = sizeX * sizeY;
+    this->gridX = sizeX;
+    this->gridY = sizeY;
+    this->player = p;
     this->zombieVec = monsters;
     this->trapVec = traps;
 }
@@ -23,10 +26,20 @@ void GameGrid::Play()
 {
     bool playing = true;
 
+    std::vector<GridElement> elems;
+
+    Utilities::DisplayGrid(gridX, gridY, elems);
+
     while (playing)
     {
+        Direction ePlayerDir;
+        Position newPlayerPos;
 
-        
+        player.GetKeyInput(ePlayerDir, newPlayerPos);
+
+
+        Utilities::UpdateGrid();
+
         if (this->zombieVec.size() == 0)
         {
             //end the game / player won
@@ -36,7 +49,18 @@ void GameGrid::Play()
 }
 
 //Method to check if a square is empty
-void GameGrid::CheckSqaure(int x, int y)
+void GameGrid::CheckSquare(int x, int y)
+{
+
+}
+
+//Method to check the bounds of a characters movement
+void GameGrid::CheckBounds(int x, int y)
+{
+
+}
+
+void GameGrid::CheckBounds(Position p)
 {
 
 }

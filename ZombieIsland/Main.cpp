@@ -20,14 +20,21 @@ int main()
     const int NUM_OF_TRAPS = 3;
 
     int gridSize = 0;
+    int gridX = 0;
+    int gridY = 0;
 
-    std::cout << "Enter grid size: ";
-    std::cin >> gridSize;
+    std::cout << "Enter grid size x: ";
+    std::cin >> gridX;
+    std::cout << "Enter grid size y: ";
+    std::cin >> gridY;
+
+    gridSize = gridX * gridY;
+
+    std::vector<GridElement> elemVec; //vec that stores all elems on the grid
 
     Player player;
     std::vector<Zombie> zombieVec; //vec that stores all zombies on the grid
     std::vector<Trap> trapVec; //vec that stores all traps on the grid
-    std::vector<GridElement> elemVec; //vec that stores all elems on the grid
 
     std::vector<GridElement> *elemVecPtr = &elemVec;
 
@@ -53,7 +60,7 @@ int main()
         elemVec.push_back(static_cast<GridElement>(trap));
     }
 
-    GameGrid grid(gridSize, zombieVec, trapVec);
+    GameGrid grid(gridX, gridY, player, zombieVec, trapVec);
     grid.Init();
 
     Utilities::DisplayGrid(elemVec);

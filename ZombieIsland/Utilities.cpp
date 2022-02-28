@@ -20,7 +20,7 @@ bool Utilities::IsPositionEmpty(int x, int y, std::vector<GridElement> *elems)
     return result;
 }
 
-void Utilities::DisplayGrid(std::vector<GridElement> &elemVec)
+void Utilities::DisplayGrid(int gridX, int gridY, std::vector<GridElement> &elemVec)
 {
    // Console::clear();
 
@@ -39,7 +39,7 @@ void Utilities::DisplayGrid(std::vector<GridElement> &elemVec)
 
    //std::cout << "Player: " << playerPos;
 
-    std::cout << "Zombies: ";
+    std::cout << "Elements: ";
     for (int i = 0; i < zombiePosVec.size(); i++)
     {
         std::cout << zombiePosVec[i] << " | ";

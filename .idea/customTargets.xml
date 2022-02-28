@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CLionExternalBuildManager">
+    <target id="b9dd7a73-1baf-439d-aa8b-1aee1bde8d32" name="VS Build" defaultType="TOOL">
+      <configuration id="2b1bbbe0-be85-4e05-b06e-ed4d366f296f" name="VS Build" toolchainName="Visual Studio">
+        <build type="TOOL">
+          <tool actionId="Tool_External Tools_VSClean" />
+        </build>
+        <clean type="TOOL">
+          <tool actionId="Tool_External Tools_VSClean" />
+        </clean>
+      </configuration>
+    </target>
+  </component>
+</project>

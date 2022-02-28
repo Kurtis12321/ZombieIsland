@@ -1,0 +1,16 @@
+<toolSet name="External Tools">
+  <tool name="VSBuild" showInMainMenu="false" showInEditor="false" showInProject="false" showInSearchPopup="false" disabled="false" useConsole="true" showConsoleOnStdOut="false" showConsoleOnStdErr="false" synchronizeAfterRun="true">
+    <exec>
+      <option name="COMMAND" value="C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\MSBuild\Current\Bin\MSBuild.exe" />
+      <option name="PARAMETERS" />
+      <option name="WORKING_DIRECTORY" value="Y:/Documents/Git/-main zombie/ZombieIsland" />
+    </exec>
+  </tool>
+  <tool name="VSClean" showInMainMenu="false" showInEditor="false" showInProject="false" showInSearchPopup="false" disabled="false" useConsole="true" showConsoleOnStdOut="false" showConsoleOnStdErr="false" synchronizeAfterRun="true">
+    <exec>
+      <option name="COMMAND" value="C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Tools\Llvm\x64\bin\clang-tidy.exe" />
+      <option name="PARAMETERS" />
+      <option name="WORKING_DIRECTORY" value="Y:/Documents/Git/-main zombie/ZombieIsland" />
+    </exec>
+  </tool>
+</toolSet>

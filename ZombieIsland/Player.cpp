@@ -23,7 +23,6 @@ void Player::Init(int size, std::vector<GridElement>* elems)
 
 void Player::GetKeyInput(Direction &eDir, Position &pos)
 {
-    Direction eDir;
 	bool bKeyPressed = false;
 
 	std::cout << "DEBUG: " << "GetKeyInput : keypressed: " << bKeyPressed << std::endl;
@@ -54,4 +53,9 @@ void Player::GetKeyInput(Direction &eDir, Position &pos)
 
     //move the player
     //this->Move(eDir, this->stepSize);
+}
+
+int Player::GetStepSize()
+{
+    return this->stepSize;
 }

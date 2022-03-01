@@ -50,6 +50,18 @@ void Utilities::DisplayGrid(int gridX, int gridY, std::vector<GridElement> &elem
     //{
    //     std::cout << trapPosVec[i] << " | ";
     //}
+
+    for (int i = 0; i < gridY; i++)
+    {
+        //set cursor pos 1 down
+        for (int j = 0; j < gridX; j++)
+        {
+        }
+    }
+
+
+
+
 }
 
 void Utilities::UpdateGrid()

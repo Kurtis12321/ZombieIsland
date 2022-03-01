@@ -18,15 +18,20 @@ private:
     int gridSize;
     int gridX;
     int gridY;
+    int numElems;
     Player player;
     std::vector<Zombie> zombieVec;
     std::vector<Trap> trapVec;
+    std::vector<GridElement> elemVec;
 
-    std::vector<int> Grid;
+    std::vector<int> gridVec;
+    std::vector<Position> elemPosVec;
 
-    void CheckSquare(int x, int y);
-    void CheckBounds(int x, int y);
-    void CheckBounds(Position p);
+    bool IsSquareEmpty(int x, int y);
+
+    // TODO: could use a template here //
+    bool CheckBounds(int x, int y);
+    bool CheckBounds(Position p);
 };
 
-#endif GAMEGRID_H
+#endif //GAMEGRID_H

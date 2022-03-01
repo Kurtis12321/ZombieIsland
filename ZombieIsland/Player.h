@@ -19,6 +19,7 @@ public:
     Player();
     void Init(int size, std::vector<GridElement>* elems);
     void GetKeyInput(Direction &eDir, Position &pos);
+    int GetStepSize();
 private:
     int stepSize = 1; //number of squares the player moves
 };

@@ -36,4 +36,4 @@ private:
     void GetElemOnSquare(Character currChar, Position p);
 };
 
-#endif GAMEGRID_H
+#endif //GAMEGRID_H

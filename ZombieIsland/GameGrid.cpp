@@ -25,12 +25,10 @@ void GameGrid::Init()
 
     for (int i = 0; i < numElems; i++)
     {
-
-
         Position pos;
-        pos = this->charVec[i].GetPosition();
+        pos = this->elemVec[i].GetPosition();
 
-        this->charPosVec.push_back(pos);
+        this->elemPosVec.push_back(pos);
     }
 }
 //Main game method
@@ -45,6 +43,11 @@ void GameGrid::Play()
         Direction ePlayerDir;
         Position newPlayerPos;
         int pStepSize = player.GetStepSize();
+
+        if (CheckBounds(newPlayerPos))
+        {
+            player.Move(ePlayerDir, player.GetStepSize());
+        }
 
         player.GetKeyInput(ePlayerDir, newPlayerPos);
 
@@ -111,7 +114,7 @@ bool GameGrid::IsSquareEmpty(Position p)
 //Method to check the bounds of a given x and y coordinate, returns true if in bounds
 bool GameGrid::CheckBounds(int x, int y)
 {
-    if (x < this->gridSize && y < this->gridSize)
+    if (x < this->gridX && y < this->gridY)
     {
         return true;
     }
@@ -149,6 +152,15 @@ void GameGrid::GetElemOnSquare(Character currChar, Position p)
                     break;
             }
         }
-
     }
+}
+
+//Method to check the bounds of given position, returns true if position is in bounds
+bool GameGrid::CheckBounds(Position p)
+{
+    if (p.x < this->gridX && p.y < this->gridY)
+    {
+        return true;
+    }
+    return false;
 }

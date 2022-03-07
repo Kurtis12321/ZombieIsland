@@ -34,11 +34,20 @@ Character::Character(std::string pName)
     this->charName = pName;
 }
 
+Character::~Character()
+{
+
+}
+
 std::string Character::GetName()
 {
     return this->charName;
 }
 
+void Character::SetName(std::string name)
+{
+    this->charName = name;
+}
 
 /*
  *      MoveableCharacter Class

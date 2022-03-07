@@ -9,12 +9,18 @@
 #include "Utilities.h"
 
 class Trap
-        : public GridElement
+        : public Character
 {
 public:
-    void Init(int size, std::vector<GridElement>* elems);
-    void Kill();
+    Trap();
+    ~Trap();
+
+    void Init(int gX, int gY, std::vector<Character>* chars);
+    void Kill(Character charToKill);
+
+    static int GetTrapCount();
 private:
+   // static int trapCount;
 };
 
 #endif //ZOMBIEISLAND_TRAP_H

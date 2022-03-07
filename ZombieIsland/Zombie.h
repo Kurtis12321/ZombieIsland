@@ -12,9 +12,16 @@ class Zombie
         : public MoveableCharacter
 {
 public:
-    void Init(int size, std::vector<GridElement>* elems);
-    void Kill();
+    Zombie();
+    ~Zombie();
+
+    void Init(int gX, int gY, std::vector<Character>* chars);
+    void Kill(Character charToKill);
+
+    static int GetZombieCount();
 private:
+    //static int zombieCount;
+
     int stepSize = 1;
 };
 

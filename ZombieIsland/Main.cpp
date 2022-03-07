@@ -30,40 +30,54 @@ int main()
 
     gridSize = gridX * gridY;
 
-    std::vector<GridElement> elemVec; //vec that stores all elems on the grid
+    std::vector<Character> charVec; //vec that stores all elems on the grid
 
     Player player;
     std::vector<Zombie> zombieVec; //vec that stores all zombies on the grid
     std::vector<Trap> trapVec; //vec that stores all traps on the grid
 
-    std::vector<GridElement> *elemVecPtr = &elemVec;
+    std::vector<Character> *charVecPtr = &charVec;
+    charVec.push_back(static_cast<Character>(player));
 
-    elemVec.push_back(static_cast<GridElement>(player));
-
-    player.Init(gridSize, elemVecPtr);
+    player.Init(gridX, gridY, charVecPtr);
 
     //Initialise monsters and add them to zombieVec
     for (int i = 0; i < NUM_OF_MONSTERS; i++)
     {
         Zombie zombie;
-        zombie.Init(gridSize, elemVecPtr);
+        zombie.Init(gridSize, charVecPtr);
         zombieVec.push_back(zombie);
-        elemVec.push_back(static_cast<GridElement>(zombie));
+        charVec.push_back(static_cast<Character>(zombie));
     }
 
     //Initialise traps and add them to trapVec
     for (int i = 0; i < NUM_OF_TRAPS; i++)
     {
         Trap trap;
-        trap.Init(gridSize, elemVecPtr);
+        trap.Init(gridSize, charVecPtr);
         trapVec.push_back(trap);
-        elemVec.push_back(static_cast<GridElement>(trap));
+        charVec.push_back(static_cast<Character>(trap));
     }
 
-    GameGrid grid(gridX, gridY, player, zombieVec, trapVec);
+    GameGrid grid(gridX, gridY, player, charVec, zombieVec, trapVec);
     grid.Init();
 
-    Utilities::DisplayGrid(elemVec);
+    /*start of temp testing things
+    Direction eDir;
+    Position pos;
+
+    std::cout << "POS: X: " << player.GetPosition().x << " | Y: " << player.GetPosition().y << std::endl;
+
+    for (int i = 0; i < 20; i++)
+    {
+        player.GetKeyInput(eDir, pos);
+        player.Move(eDir, player.GetStepSize());
+        std::cout << "POS: X: " << player.GetPosition().x << " | Y: " << player.GetPosition().y << std::endl;
+    }
+    //end of temp testing things*/
+
+
+    //Utilities::DisplayGrid(gridX, gridY, elemVec);
 
     grid.Play();
 

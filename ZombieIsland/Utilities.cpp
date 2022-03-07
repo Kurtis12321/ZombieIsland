@@ -1,17 +1,35 @@
 #include "Utilities.h"
 
-bool Utilities::IsPositionEmpty(int x, int y, std::vector<GridElement> *elems)
+int Utilities::GetElemType(std::string name)
+{
+    int type = -1;
+
+    name = name.substr(0, 1);
+
+    if (name == "T")
+    {
+        type = 0;
+    }
+    else if (name == "Z")
+    {
+        type = 1;
+    }
+
+    return type;
+}
+
+bool Utilities::IsPositionEmpty(int x, int y, std::vector<Character> *chars)
 {
     bool result = true;
 
-    std::vector<GridElement>::iterator iter = elems->begin();
+    std::vector<Character>::iterator iter = chars->begin();
 
-    for (iter = elems->begin(); iter != elems->end(); iter++)
+    for (iter = chars->begin(); iter != chars->end(); iter++)
     {
         int tempX = iter->GetPosition().x;
         int tempY = iter->GetPosition().y;
 
-        if (x == tempX || y == tempY)
+        if (x == tempX && y == tempY)
         {
             result = false;
         }
@@ -20,7 +38,8 @@ bool Utilities::IsPositionEmpty(int x, int y, std::vector<GridElement> *elems)
     return result;
 }
 
-void Utilities::DisplayGrid(int gridX, int gridY, std::vector<GridElement> &elemVec)
+
+void Utilities::DisplayGrid(int gridX, int gridY, std::vector<Character> &elemVec)
 {
    // Console::clear();
 
@@ -50,6 +69,18 @@ void Utilities::DisplayGrid(int gridX, int gridY, std::vector<GridElement> &elem
     //{
    //     std::cout << trapPosVec[i] << " | ";
     //}
+
+    for (int i = 0; i < gridY; i++)
+    {
+        //set cursor pos 1 down
+        for (int j = 0; j < gridX; j++)
+        {
+        }
+    }
+
+
+
+
 }
 
 void Utilities::UpdateGrid()
@@ -57,7 +88,7 @@ void Utilities::UpdateGrid()
 
 }
 
-void Utilities::GetElemPositions(std::vector<GridElement> &elems, std::vector<std::string> &outVec)
+void Utilities::GetElemPositions(std::vector<Character> &elems, std::vector<std::string> &outVec)
 {
     for (int i = 0; i < elems.size(); i++)
     {
@@ -67,7 +98,7 @@ void Utilities::GetElemPositions(std::vector<GridElement> &elems, std::vector<st
     }
 }
 
-void Utilities::GetElemPositions(GridElement &elem, std::string &outStr)
+void Utilities::GetElemPositions(Character &elem, std::string &outStr)
 {
     int x = elem.GetPosition().x;
     int y = elem.GetPosition().y;

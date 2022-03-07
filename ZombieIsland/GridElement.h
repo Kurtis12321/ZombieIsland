@@ -35,7 +35,9 @@ class Character
 {
 public:
     Character(std::string pName = "Player");
+    ~Character();
     std::string GetName();
+    void SetName(std::string name);
 private:
     std::string charName;
 };

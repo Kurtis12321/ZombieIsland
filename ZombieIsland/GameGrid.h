@@ -11,7 +11,7 @@
 class GameGrid
 {
 public:
-    GameGrid(int sizeX, int sizeY, Player &p, std::vector<Character> &chars, std::vector<Zombie> &monsters, std::vector<Trap> &traps);
+    GameGrid(int sizeX, int sizeY, Player *p, std::vector<Character> &chars, std::vector<Zombie> &monsters, std::vector<Trap> &traps);
     void Init();
     void Play();
 private:
@@ -19,7 +19,7 @@ private:
     int gridX;
     int gridY;
     int numElems;
-    Player player;
+    Player* player;
     std::vector<Zombie> zombieVec;
     std::vector<Trap> trapVec;
     std::vector<Character> charVec;
@@ -34,6 +34,7 @@ private:
     bool CheckBounds(Position p);
 
     void GetElemOnSquare(Character currChar, Position p);
+    void KillElemOnSquare(Character charToKill, Position p, int killerIndex);
 };
 
 #endif //GAMEGRID_H

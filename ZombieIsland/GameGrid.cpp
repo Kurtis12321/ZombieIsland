@@ -1,6 +1,6 @@
 #include "GameGrid.h"
 
-GameGrid::GameGrid(int sizeX, int sizeY, Player &p, std::vector<Character> &chars, std::vector<Zombie> &monsters, std::vector<Trap> &traps)
+GameGrid::GameGrid(int sizeX, int sizeY, Player *p, std::vector<Character> &chars, std::vector<Zombie> &monsters, std::vector<Trap> &traps)
 {
     this->gridSize = sizeX * sizeY;
     this->gridX = sizeX;
@@ -26,9 +26,9 @@ void GameGrid::Init()
     for (int i = 0; i < numElems; i++)
     {
         Position pos;
-        pos = this->elemVec[i].GetPosition();
+        pos = this->charVec[i].GetPosition();
 
-        this->elemPosVec.push_back(pos);
+        this->charPosVec.push_back(pos);
     }
 }
 //Main game method
@@ -42,14 +42,14 @@ void GameGrid::Play()
     {
         Direction ePlayerDir;
         Position newPlayerPos;
-        int pStepSize = player.GetStepSize();
+        int pStepSize = player->GetStepSize();
 
         if (CheckBounds(newPlayerPos))
         {
-            player.Move(ePlayerDir, player.GetStepSize());
+            player->Move(ePlayerDir, player->GetStepSize());
         }
 
-        player.GetKeyInput(ePlayerDir, newPlayerPos);
+        player->GetKeyInput(ePlayerDir, newPlayerPos);
 
         switch (ePlayerDir) //update new pos to check bounds
         {
@@ -69,20 +69,25 @@ void GameGrid::Play()
 
         if (CheckBounds(newPlayerPos))
         {
-            player.Move(ePlayerDir, player.GetStepSize());
+            player->Move(ePlayerDir, player->GetStepSize());
         }
         else
         {
             std::cout << "OUT OF BOUNDS!" << std::endl;
         }
 
-        if (!IsSquareEmpty(player.GetPosition()))
+        if (!IsSquareEmpty(player->GetPosition()))
         {
-            GetElemOnSquare(static_cast<Character>(player), player.GetPosition());
+            GetElemOnSquare(static_cast<Character>(*player), player->GetPosition());
         }
 
 
         //Utilities::UpdateGrid();
+
+        if (player == nullptr)
+        {
+            playing = false;
+        }
 
         if (this->zombieVec.size() == 0)
         {
@@ -133,34 +138,29 @@ void GameGrid::GetElemOnSquare(Character currChar, Position p)
     {
         if (p.x == this->charPosVec[i].x && p.y == this->charPosVec[i].y)
         {
-            std::string elemName = this->charVec[i].GetName();
-
-            int type = Utilities::GetElemType(elemName);
-            int offset;
-
-            switch (type)
-            {
-                case 0:
-                    //Trap t = static_cast<Trap>(charVec[i]);
-                    offset = zombieVec.size() + 1; //plus 1 for the player object
-                    trapVec[i - offset].Kill(currChar);
-                    break;
-
-                case 1:
-                    offset = trapVec.size() + 1;
-                    zombieVec[i].Kill(currChar); //
-                    break;
-            }
+            KillElemOnSquare(currChar, p, i);
         }
     }
 }
 
-//Method to check the bounds of given position, returns true if position is in bounds
-bool GameGrid::CheckBounds(Position p)
+void GameGrid::KillElemOnSquare(Character charToKill, Position p, int killerIndex)
 {
-    if (p.x < this->gridX && p.y < this->gridY)
+    std::string elemName = this->charVec[killerIndex].GetName();
+
+    int type = Utilities::GetElemType(elemName);
+    int offset;
+
+    switch (type)
     {
-        return true;
+        case 0:
+            //Trap t = static_cast<Trap>(charVec[i]);
+            offset = zombieVec.size() + 1; //plus 1 for the player object
+            trapVec[killerIndex - offset].Kill(charToKill);
+            break;
+
+        case 1:
+            offset = trapVec.size() + 1;
+            zombieVec[killerIndex].Kill(charToKill); //
+            break;
     }
-    return false;
 }

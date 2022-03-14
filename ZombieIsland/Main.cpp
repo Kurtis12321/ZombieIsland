@@ -36,6 +36,7 @@ int main()
     std::vector<Zombie> zombieVec; //vec that stores all zombies on the grid
     std::vector<Trap> trapVec; //vec that stores all traps on the grid
 
+    Player *playerPtr = &player;
     std::vector<Character> *charVecPtr = &charVec;
     charVec.push_back(static_cast<Character>(player));
 
@@ -45,7 +46,7 @@ int main()
     for (int i = 0; i < NUM_OF_MONSTERS; i++)
     {
         Zombie zombie;
-        zombie.Init(gridSize, charVecPtr);
+        zombie.Init(gridX, gridY, charVecPtr);
         zombieVec.push_back(zombie);
         charVec.push_back(static_cast<Character>(zombie));
     }
@@ -54,12 +55,12 @@ int main()
     for (int i = 0; i < NUM_OF_TRAPS; i++)
     {
         Trap trap;
-        trap.Init(gridSize, charVecPtr);
+        trap.Init(gridX, gridY, charVecPtr);
         trapVec.push_back(trap);
         charVec.push_back(static_cast<Character>(trap));
     }
 
-    GameGrid grid(gridX, gridY, player, charVec, zombieVec, trapVec);
+    GameGrid grid(gridX, gridY, playerPtr, charVec, zombieVec, trapVec);
     grid.Init();
 
     /*start of temp testing things
